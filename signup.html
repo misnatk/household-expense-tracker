@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Household Expense Tracker</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: #ffffff;
+    width: 360px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #4f46e5;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="start">
+<h2>Household Expense Tracker</h2>
+<button onclick="openApp()">Start</button>
+</div>
+
+<div id="checkUser" class="hidden">
+<h2>Registered?</h2>
+<button onclick="showSignIn()">Yes</button>
+<button onclick="showLogin()">No</button>
+</div>
+
+<div id="signin" class="hidden">
+<h2>Sign In</h2>
+<input placeholder="Username">
+<input type="password" placeholder="Password">
+<button onclick="success()">Sign In</button>
+</div>
+
+<div id="login" class="hidden">
+<h2>Login</h2>
+<input placeholder="Username">
+<input type="password" placeholder="Password">
+<button onclick="success()">Login</button>
+</div>
+
+<div id="success" class="hidden">
+<h3>Login Successful ✅</h3>
+<button onclick="goToDashboard()">Continue</button>
+</div>
+
+</div>
+
+<script>
+
+function openApp(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("checkUser").classList.remove("hidden");
+}
+
+function showSignIn(){
+document.getElementById("checkUser").classList.add("hidden");
+document.getElementById("signin").classList.remove("hidden");
+}
+
+function showLogin(){
+document.getElementById("checkUser").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+
+function success(){
+document.getElementById("signin").classList.add("hidden");
+document.getElementById("login").classList.add("hidden");
+document.getElementById("success").classList.remove("hidden");
+}
+
+function goToDashboard(){
+window.location.href = "dashboard1.html";
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Expense Page</title>
+
+<style>
+body{text-align:center;font-family:Arial;}
+button,input{padding:10px;margin:8px;}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<h1>Expense Tracker</h1>
+
+<div id="homePage">
+<button onclick="showAddExpense()">Add Expense</button>
+<button onclick="showReports()">View Reports</button>
+<button onclick="goToUpdate()">View Summary</button>
+</div>
+
+<div id="addExpensePage" class="hidden">
+<h2>Add Expense</h2>
+
+<input id="amount" placeholder="Amount" type="number"><br>
+<input id="category" placeholder="Category"><br>
+<input id="date" type="date"><br>
+
+<button onclick="addExpense()">Save</button>
+<button onclick="goHome()">Back</button>
+</div>
+
+<div id="reportPage" class="hidden">
+<h2>Reports</h2>
+
+<button onclick="dailyReport()">Daily</button>
+<button onclick="weeklyReport()">Weekly</button>
+<button onclick="monthlyReport()">Monthly</button>
+
+<p id="reportOutput"></p>
+
+<button onclick="goHome()">Back</button>
+</div>
+
+<script>
+
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+function showAddExpense(){
+hideAll();
+document.getElementById("addExpensePage").classList.remove("hidden");
+}
+
+function showReports(){
+hideAll();
+document.getElementById("reportPage").classList.remove("hidden");
+}
+
+function goHome(){
+hideAll();
+document.getElementById("homePage").classList.remove("hidden");
+}
+
+function hideAll(){
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("addExpensePage").classList.add("hidden");
+document.getElementById("reportPage").classList.add("hidden");
+}
+
+function addExpense(){
+
+let amount=document.getElementById("amount").value;
+let category=document.getElementById("category").value;
+let date=document.getElementById("date").value;
+
+let expense={amount,category,date};
+expenses.push(expense);
+
+localStorage.setItem("expenses",JSON.stringify(expenses));
+
+alert("Expense Added");
+}
+
+function dailyReport(){
+
+let today=new Date().toDateString();
+let total=0;
+
+expenses.forEach(e=>{
+if(new Date(e.date).toDateString()===today){
+total+=Number(e.amount);
+}
+});
+
+document.getElementById("reportOutput").innerText="Daily Expense: "+total;
+}
+
+function weeklyReport(){
+
+let today=new Date();
+let weekAgo=new Date();
+weekAgo.setDate(today.getDate()-7);
+
+let total=0;
+
+expenses.forEach(e=>{
+let d=new Date(e.date);
+if(d>=weekAgo && d<=today){
+total+=Number(e.amount);
+}
+});
+
+document.getElementById("reportOutput").innerText="Weekly Expense: "+total;
+}
+
+function monthlyReport(){
+
+let today=new Date();
+let total=0;
+
+expenses.forEach(e=>{
+let d=new Date(e.date);
+
+if(d.getMonth()==today.getMonth()){
+total+=Number(e.amount);
+}
+});
+
+document.getElementById("reportOutput").innerText="Monthly Expense: "+total;
+}
+
+function goToUpdate(){
+window.location.href="update.html";
+}
+
+</script>
+</body>
+</html>

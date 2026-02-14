@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+body{font-family:Arial;text-align:center;background:#eef2f7;}
+.card{background:white;padding:30px;width:350px;margin:auto;margin-top:100px;border-radius:12px;}
+input,button{width:100%;padding:10px;margin:8px 0;}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="initialDetails">
+<h2>Set Initial Details</h2>
+
+<input type="number" id="income" placeholder="Monthly Income">
+<input type="number" id="saving" placeholder="Saving Target">
+
+<button onclick="saveDetails()">Save & Continue</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<h2>Dashboard</h2>
+
+<p>Income: ₹ <span id="showIncome"></span></p>
+<p>Saving Target: ₹ <span id="showSaving"></span></p>
+
+<button onclick="goToExpense()">Next</button>
+</div>
+
+</div>
+
+<script>
+
+function saveDetails(){
+
+let income = document.getElementById("income").value;
+let saving = document.getElementById("saving").value;
+
+// Save salary + saving
+localStorage.setItem("monthlyIncome", income);
+localStorage.setItem("savingTarget", saving);
+
+// Save today's date
+localStorage.setItem("salaryDate", new Date().toISOString());
+
+loadDashboard();
+}
+
+function loadDashboard(){
+
+let income = localStorage.getItem("monthlyIncome");
+let saving = localStorage.getItem("savingTarget");
+let savedDate = localStorage.getItem("salaryDate");
+
+if(!income || !saving || !savedDate){
+return;
+}
+
+let today = new Date();
+let lastSet = new Date(savedDate);
+
+// Check if 30 days passed
+let diffDays = (today - lastSet) / (1000 * 60 * 60 * 24);
+
+if(diffDays < 30){
+document.getElementById("initialDetails").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+
+document.getElementById("showIncome").innerText = income;
+document.getElementById("showSaving").innerText = saving;
+}
+}
+
+// Run when page loads
+loadDashboard();
+
+function goToExpense(){
+window.location.href = "todayexpense.html";
+}
+
+</script>
+
+</body>
+</html>

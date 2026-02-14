@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Household Expense Tracker</title>
+
+<style>
+* { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #eef2f7, #e0e7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container {
+    background: white;
+    width: 700px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+    text-align: center;
+}
+h2 { margin-bottom: 20px; color: #333; }
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+th { background: #f3f4f6; }
+
+.action-btn { padding:6px 10px; margin:2px; border:none; border-radius:6px; cursor:pointer; }
+.edit { background:orange; color:white; }
+.save { background:green; color:white; }
+.cancel { background:gray; color:white; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="expenseForm">
+<h2>Add Expense</h2>
+
+<input type="number" id="amount" placeholder="Amount">
+<select id="category">
+<option value="">Select Category</option>
+<option>Food & Groceries</option>
+<option>Rent</option>
+<option>Transportation</option>
+<option>Shopping</option>
+<option>Miscellaneous</option>
+<option>Other</option>
+</select>
+
+<input type="date" id="date">
+
+<button onclick="addExpense()">Add Expense</button>
+
+<!-- ✅ Navigation Button -->
+<button onclick="goSummary()">Next</button>
+
+</div>
+
+<div id="expenseTableDiv">
+<h2>Expense Details</h2>
+
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="expenseTable"></tbody>
+
+<tfoot>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td id="totalAmount">0.00</td>
+<td></td>
+</tr>
+</tfoot>
+</table>
+
+</div>
+</div>
+
+<script>
+
+document.getElementById("date").valueAsDate = new Date();
+
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+function saveExpenses(){
+localStorage.setItem("expenses", JSON.stringify(expenses));
+}
+
+function calculateTotal(){
+let total = expenses.reduce((sum,e)=>sum+Number(e.amount),0);
+document.getElementById("totalAmount").innerText = total.toFixed(2);
+}
+
+function loadExpenses(){
+document.getElementById("expenseTable").innerHTML="";
+expenses.forEach((exp,index)=>addExpenseToTable(exp,index));
+calculateTotal();
+}
+
+loadExpenses();
+
+function addExpense(){
+
+let amount = amountInput();
+let category = categoryInput();
+let date = dateInput();
+
+if(!amount || !category || !date){
+alert("Fill all fields");
+return;
+}
+
+expenses.push({date,category,amount});
+saveExpenses();
+loadExpenses();
+}
+
+function amountInput(){ return parseFloat(document.getElementById("amount").value); }
+function categoryInput(){ return document.getElementById("category").value; }
+function dateInput(){ return document.getElementById("date").value; }
+
+function addExpenseToTable(exp,index){
+
+let row=document.getElementById("expenseTable").insertRow();
+
+row.innerHTML=`
+<td>${exp.date}</td>
+<td>${exp.category}</td>
+<td>${Number(exp.amount).toFixed(2)}</td>
+<td>
+<button class="action-btn edit" onclick="editExpense(this,${index})">Edit</button>
+</td>`;
+}
+
+function editExpense(button,index){
+
+let row=button.closest("tr");
+let exp=expenses[index];
+
+row.innerHTML=`
+<td><input type="date" value="${exp.date}"></td>
+<td><input value="${exp.category}"></td>
+<td><input type="number" value="${exp.amount}"></td>
+<td>
+<button class="save" onclick="saveEdit(this,${index})">Save</button>
+<button class="cancel" onclick="loadExpenses()">Cancel</button>
+</td>`;
+}
+
+function saveEdit(button,index){
+
+let row=button.closest("tr");
+let inputs=row.querySelectorAll("input");
+
+expenses[index]={
+date:inputs[0].value,
+category:inputs[1].value,
+amount:Number(inputs[2].value)
+};
+
+saveExpenses();
+loadExpenses();
+}
+
+/* ✅ Navigation */
+function goSummary(){
+window.location.href="update.html";
+}
+
+</script>
+
+</body>
+</html>

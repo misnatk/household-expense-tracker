@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Summary</title>
+
+<style>
+body{text-align:center;font-family:Arial;}
+.card{background:#eee;padding:15px;margin:10px;}
+.alert{padding:10px;font-weight:bold;}
+.low{background:#fbb;}
+.success{background:#bfb;}
+button{padding:10px;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<h2>Calculation Summary</h2>
+
+<div class="card">Total Spent: ₹ <span id="totalSpent"></span></div>
+<div class="card">Remaining: ₹ <span id="remaining"></span></div>
+<div class="card">Savings: ₹ <span id="savings"></span></div>
+
+<div id="alertBox"></div>
+
+<button onclick="goBack()">next</button>
+
+<script>
+
+let expenses=JSON.parse(localStorage.getItem("expenses"))||[];
+let income=Number(localStorage.getItem("monthlyIncome"))||0;
+let savingTarget=Number(localStorage.getItem("savingTarget"))||0;
+
+let total=expenses.reduce((sum,e)=>sum+Number(e.amount),0);
+let remaining=income-total;
+
+totalSpent.innerText=total;
+remaining.innerText=remaining;
+savings.innerText=remaining;
+
+if(remaining<savingTarget){
+alertBox.innerHTML="<div class='alert low'>⚠ Remaining balance is low</div>";
+}else{
+alertBox.innerHTML="<div class='alert success'>🎉 Saving goal achieved</div>";
+}
+
+function goBack(){
+window.location.href="view report.html";
+}
+
+</script>
+
+</body>
+</html>
